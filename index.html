@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b51224">
+<title>Alameda Medical Alliance | Macro Sheet</title>
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --panel: #17171b;
+    --panel2: #202026;
+    --red: #e11d35;
+    --red-dark: #a80f22;
+    --text: #f7f7f8;
+    --muted: #c3c3ca;
+    --border: #38383f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, #251016 0, var(--bg) 55%);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  header {
+    text-align: center;
+    padding: 30px 16px 24px;
+    background: linear-gradient(135deg, #17171b, #390914);
+    border-bottom: 3px solid var(--red);
+  }
+  .emblem {
+    width: 62px; height: 62px; display: grid; place-items: center;
+    margin: 0 auto 12px; border: 2px solid var(--red); border-radius: 50%;
+    color: #fff; font-size: 30px; font-weight: 900;
+    box-shadow: 0 0 22px #e11d3533;
+  }
+  h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.15; }
+  header p { margin: 10px 0 0; color: #e1cbd0; font-size: 1rem; }
+  main { width: min(100% - 28px, 950px); margin: 24px auto 40px; }
+  .tools { display: flex; gap: 12px; margin-bottom: 18px; }
+  input[type="search"] {
+    flex: 1; min-width: 0; padding: 15px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--text);
+    font: inherit; font-size: 1rem; outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--red); box-shadow: 0 0 0 3px #e11d3528; }
+  .count { color: var(--muted); font-size: .95rem; margin: 0 0 16px; }
+  .macros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 15px; }
+  .macro {
+    background: linear-gradient(145deg, var(--panel2), var(--panel));
+    border: 1px solid var(--border); border-left: 5px solid var(--red);
+    border-radius: 14px; padding: 17px; min-width: 0;
+    box-shadow: 0 7px 20px #0003;
+  }
+  .macro-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .number { color: #ff7182; font-size: 1rem; font-weight: 800; letter-spacing: .04em; }
+  .macro-text { font-size: 1.12rem; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-wrap; }
+  button {
+    border: 0; border-radius: 9px; background: var(--red); color: white;
+    font: inherit; font-size: .95rem; font-weight: 800; padding: 10px 14px;
+    cursor: pointer; transition: background .15s, transform .15s;
+  }
+  button:hover { background: #f02d45; }
+  button:active { transform: scale(.97); }
+  .copy { flex-shrink: 0; padding: 8px 12px; }
+  .empty { display: none; padding: 25px; color: var(--muted); text-align: center; }
+  footer { text-align: center; color: #aaaab2; font-size: .9rem; padding: 22px 12px 30px; border-top: 1px solid var(--border); }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    opacity: 0; pointer-events: none; background: #f7f7f8; color: #111;
+    padding: 12px 18px; border-radius: 10px; font-weight: 800; font-size: 1rem;
+    box-shadow: 0 6px 25px #0008; transition: .2s; z-index: 5;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    main { width: calc(100% - 20px); margin-top: 16px; }
+    .tools { flex-direction: column; }
+    .macro { padding: 14px; }
+    .macro-text { font-size: 1.12rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="emblem" aria-hidden="true">+</div>
+  <h1>Alameda Medical Alliance</h1>
+  <p>Medical Roleplay Macro Sheet</p>
+</header>
+<main>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search macros..." aria-label="Search macros">
+    <button id="clearSearch" type="button">Clear Search</button>
+  </div>
+  <p class="count" id="count" aria-live="polite">19 macros</p>
+  <section class="macros" id="macros" aria-label="Macros">
+    <article class="macro" data-search="medical call cancelled clear routine patrol flobby">
+      <div class="macro-top"><span class="number">MACRO 01</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Medical call cancelled. Unit is clear and returning to routine patrol.</div>
+    </article>
+    <article class="macro" data-search="body worn camera recording live">
+      <div class="macro-top"><span class="number">MACRO 02</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/do Activates body-worn camera. Recording is now live.</div>
+    </article>
+    <article class="macro" data-search="cpr medical treatment">
+      <div class="macro-top"><span class="number">MACRO 03</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/do Commences CPR, following approved medical roleplay procedures.</div>
+    </article>
+    <article class="macro" data-search="medical treatment medication patient">
+      <div class="macro-top"><span class="number">MACRO 04</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/do Provides medical treatment and administers authorised medication to the patient.</div>
+    </article>
+    <article class="macro" data-search="hello name injured assistance">
+      <div class="macro-top"><span class="number">MACRO 05</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/me Hello, my name is (Name), with the Alameda Medical Alliance. Are you injured or in need of medical assistance?</div>
+    </article>
+    <article class="macro" data-search="taser immediate threat defensive disengage">
+      <div class="macro-top"><span class="number">MACRO 06</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/do Uses taser in an attempt to create distance from an immediate threat and safely disengage.</div>
+    </article>
+    <article class="macro" data-search="medical supply delivery location">
+      <div class="macro-top"><span class="number">MACRO 07</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Alameda Medical Alliance commencing medical supply delivery. En route to the designated delivery location.</div>
+    </article>
+    <article class="macro" data-search="stand back area clear medical personnel">
+      <div class="macro-top"><span class="number">MACRO 08</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/me This is the Alameda Medical Alliance. Please stand back and keep the immediate area clear to allow medical personnel to operate safely.</div>
+    </article>
+    <article class="macro" data-search="10-4 message received acknowledged">
+      <div class="macro-top"><span class="number">MACRO 09</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby 10-4. Message received and acknowledged. Thank you.</div>
+    </article>
+    <article class="macro" data-search="taser training scenario authorised supervision">
+      <div class="macro-top"><span class="number">MACRO 10</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/do uses taser in a training scenario under authorised supervision</div>
+    </article>
+    <article class="macro" data-search="on duty supervisor request">
+      <div class="macro-top"><span class="number">MACRO 11</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Requesting on duty supervisor</div>
+    </article>
+    <article class="macro" data-search="taser wsma training">
+      <div class="macro-top"><span class="number">MACRO 12</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/do Uses taser for WSMA training purposes</div>
+    </article>
+    <article class="macro" data-search="nurse clock in">
+      <div class="macro-top"><span class="number">MACRO 13</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Nurse (enter name) clock in</div>
+    </article>
+    <article class="macro" data-search="nurse clock out">
+      <div class="macro-top"><span class="number">MACRO 14</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Nurse (enter name) clock out</div>
+    </article>
+    <article class="macro" data-search="medic responding emergency code 3 lights sirens">
+      <div class="macro-top"><span class="number">MACRO 15</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Medic Unit responding to emergency/code 3 (Lights and sirens)</div>
+    </article>
+    <article class="macro" data-search="medic on scene safe">
+      <div class="macro-top"><span class="number">MACRO 16</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Medic Unit on scene (Scene Safe)</div>
+    </article>
+    <article class="macro" data-search="medic scene hostile retreat safe location">
+      <div class="macro-top"><span class="number">MACRO 17</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Medic Unit on scene (Scene HOSTILE, retreating to safe location )</div>
+    </article>
+    <article class="macro" data-search="nice day stay safe">
+      <div class="macro-top"><span class="number">MACRO 18</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/me Have a nice day and STAY SAFE!</div>
+    </article>
+    <article class="macro" data-search="doors fully closed securely locked">
+      <div class="macro-top"><span class="number">MACRO 19</span><button class="copy" type="button">Copy</button></div>
+      <div class="macro-text">/flobby Please ensure that all doors are fully closed and securely locked.</div>
+    </article>
+  </section>
+  <p class="empty" id="empty">No macros match your search.</p>
+</main>
+<footer>Created by Scotty Hernandez and Averi McClanahan</footer>
+<div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+<script>
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.macro')];
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+  const toast = document.getElementById('toast');
+
+  function filterMacros() {
+    const term = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const match = (card.innerText + ' ' + card.dataset.search).toLowerCase().includes(term);
+      card.hidden = !match;
+      if (match) visible++;
+    });
+    count.textContent = `${visible} ${visible === 1 ? 'macro' : 'macros'}`;
+    empty.style.display = visible ? 'none' : 'block';
+  }
+  search.addEventListener('input', filterMacros);
+  document.getElementById('clearSearch').addEventListener('click', () => {
+    search.value = '';
+    filterMacros();
+    search.focus();
+  });
+  let toastTimer;
+  cards.forEach(card => {
+    card.querySelector('.copy').addEventListener('click', async () => {
+      const text = card.querySelector('.macro-text').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        area.remove();
+      }
+      toast.textContent = `Macro ${card.querySelector('.number').textContent.replace('MACRO ', '')} copied!`;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+    });
+  });
+</script>
+</body>
+</html>
