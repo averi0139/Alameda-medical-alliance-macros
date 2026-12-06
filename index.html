@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Alameda Medical Alliance | Macro Sheet</title>
+<style>
+:root{--black:#080808;--panel:#191919;--red:#e32636;--red2:#ff3548;--white:#f5f5f5;--muted:#b3b3b3;--line:#492027}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#301015 0%,#171010 40%,#080808 100%);color:var(--white);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(900px,100%);margin:0 auto}
+header{padding:30px 18px 26px;text-align:center;background:linear-gradient(180deg,#1b0b0df5,#0a0a0af2);border-bottom:2px solid var(--red);box-shadow:0 5px 28px #0009}
+.crest{width:66px;height:66px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--red2);font-size:31px;box-shadow:0 0 22px #e3263633,inset 0 0 15px #e3263618}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red2);font-weight:800}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.12;letter-spacing:.5px;margin:8px 0;color:var(--white);text-shadow:0 0 20px #e3263622}
+header p{margin:8px 0 0;color:var(--muted);font-size:14px}
+main{padding:22px 14px 44px}
+.intro{text-align:center;margin:0 auto 22px;max-width:680px}
+.intro h2{font-size:19px;color:var(--red2);letter-spacing:1.5px;text-transform:uppercase;margin:0 0 5px}
+.intro p{margin:0;color:var(--muted);font-size:13px}
+.tools{margin:20px 0 18px}
+input{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;background:#141414;color:var(--white);padding:13px 14px;outline:none}
+input::placeholder{color:#999}
+input:focus{border-color:var(--red2);box-shadow:0 0 0 3px #e3263625}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:0 2px 10px;margin:22px 0 12px}
+.section-head h2{font-size:16px;letter-spacing:1.6px;text-transform:uppercase;color:var(--red2);margin:0}
+.small{font-size:12px;color:var(--muted)}
+.macro-list{display:flex;flex-direction:column;gap:11px}
+.card[hidden]{display:none}
+.card{background:linear-gradient(135deg,#202020,#121212);border:1px solid #333;border-left:3px solid var(--red);border-radius:8px;padding:14px 14px 12px;box-shadow:0 5px 18px #0004;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#64212a;border-left-color:var(--red2)}
+.cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card h3{font-size:15px;font-weight:750;color:var(--white);margin:0}
+.number{font-size:11px;color:var(--red2);letter-spacing:1px;font-weight:800;white-space:nowrap}
+.macro{white-space:pre-wrap;overflow-wrap:anywhere;background:#090909;border:1px solid #383838;border-radius:6px;padding:11px 12px;color:#f2dfe1;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;margin:0 0 10px}
+.copy{width:100%;border:1px solid var(--red);border-radius:6px;background:#351015;color:#fff;padding:10px;font-weight:800;letter-spacing:.4px;cursor:pointer;transition:background .2s,border-color .2s}
+.copy:hover{background:#60131e;border-color:var(--red2)}
+.copy:active{transform:scale(.99);background:#861b29}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:8px}
+footer{text-align:center;border-top:1px solid #302020;color:#888;font-size:11px;letter-spacing:1px;padding:22px 12px 30px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--red);color:white;padding:11px 16px;border-radius:8px;box-shadow:0 5px 25px #0009;display:none;z-index:10;max-width:90vw;text-align:center;font-weight:800}
+#loadingScreen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at top,#301015 0%,#171010 45%,#080808 100%);animation:hideLoader .4s ease 1.4s forwards}
+#loadingScreen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loading-inner{width:min(520px,100%);text-align:center;border:1px solid #e3263666;border-radius:16px;padding:32px 22px;background:linear-gradient(145deg,#202020f5,#0a0a0af5);box-shadow:0 18px 60px #0009,0 0 30px #e3263610}
+.loading-crest{width:78px;height:78px;margin:0 auto 18px;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red2);font-size:38px;box-shadow:0 0 25px #e3263622,inset 0 0 18px #e3263614}
+.loading-kicker{color:var(--red2);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.loading-title{margin:9px 0 5px;font-size:clamp(25px,7vw,38px);line-height:1.12;color:var(--white)}
+.loading-subtitle{margin:0 0 25px;color:var(--muted);font-size:14px}
+.loading-track{height:5px;width:min(270px,100%);margin:0 auto 13px;background:#090909;border-radius:99px;overflow:hidden;border:1px solid #e3263644}
+.loading-bar{height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,#8d1524,var(--red2));animation:loadingSweep 1.15s ease-in-out infinite alternate}
+.loading-status{color:var(--red2);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+@keyframes loadingSweep{from{transform:translateX(-35%)}to{transform:translateX(200%)}}
+@keyframes hideLoader{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){#loadingScreen{animation:hideLoader .01s linear 1.2s forwards}.loading-bar{animation:none;width:65%}html{scroll-behavior:auto}}
+@media(min-width:650px){main{padding:28px 22px 50px}.card{padding:16px 18px 14px}.copy{width:auto;min-width:160px}.actions{text-align:right}}
+</style>
+</head>
+<body>
+<div id="loadingScreen" role="status" aria-live="polite" aria-label="Loading Alameda Medical Alliance macro sheet">
+  <div class="loading-inner">
+    <div class="loading-crest" aria-hidden="true">✚</div>
+    <div class="loading-kicker">Official Roleplay Reference</div>
+    <h1 class="loading-title">Alameda Medical Alliance</h1>
+    <p class="loading-subtitle">Preparing your macro sheet…</p>
+    <div class="loading-track" aria-hidden="true"><div class="loading-bar"></div></div>
+    <div class="loading-status">Loading Reference</div>
+  </div>
+</div>
+<header>
+  <div class="wrap">
+    <div class="crest" aria-hidden="true">✚</div>
+    <div class="eyebrow">Field Reference • Roleplay</div>
+    <h1>Alameda Medical Alliance</h1>
+    <p>Official Macro Sheet · Quick reference for in-game communications</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h2>Macro Reference</h2>
+    <p>Search for a command, then tap its copy button to use it in-game.</p>
+  </section>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search macros or commands…" aria-label="Search macros">
+  </div>
+  <div class="section-head">
+    <h2>All Macros</h2>
+    <span class="small" id="count">19 macros</span>
+  </div>
+  <div class="macro-list" id="macroList">
+    <article class="card" data-search="call cancelled cancellation clear routine patrol unit available">
+      <div class="cardtop"><h3>Call Cancelled</h3><span class="number">01 / 19</span></div>
+      <p class="macro">/flobby Medical call cancelled. Unit is clear and returning to routine patrol.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="bodycam body-worn camera recording live activate">
+      <div class="cardtop"><h3>Activate Body-Worn Camera</h3><span class="number">02 / 19</span></div>
+      <p class="macro">/do Activates body-worn camera. Recording is now live.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="cpr cardiopulmonary resuscitation approved medical roleplay">
+      <div class="cardtop"><h3>Commence CPR</h3><span class="number">03 / 19</span></div>
+      <p class="macro">/do Commences CPR, following approved medical roleplay procedures.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="treatment medication administer authorised authorized patient heal">
+      <div class="cardtop"><h3>Medical Treatment</h3><span class="number">04 / 19</span></div>
+      <p class="macro">/do Provides medical treatment and administers authorised medication to the patient.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="introduction greeting name injured medical assistance alameda">
+      <div class="cardtop"><h3>Medical Assistance Introduction</h3><span class="number">05 / 19</span></div>
+      <p class="macro">/me Hello, my name is (Name), with the Alameda Medical Alliance. Are you injured or in need of medical assistance?</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="taser defensive equipment immediate threat distance disengage escape">
+      <div class="cardtop"><h3>Taser — Defensive Disengagement</h3><span class="number">06 / 19</span></div>
+      <p class="macro">/do Uses taser in an attempt to create distance from an immediate threat and safely disengage.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="medical supply delivery supplies designated location en route">
+      <div class="cardtop"><h3>Medical Supply Delivery</h3><span class="number">07 / 19</span></div>
+      <p class="macro">/flobby Alameda Medical Alliance commencing medical supply delivery. En route to the designated delivery location.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="clear scene area stand back crowd safety medical personnel">
+      <div class="cardtop"><h3>Clear the Scene</h3><span class="number">08 / 19</span></div>
+      <p class="macro">/me This is the Alameda Medical Alliance. Please stand back and keep the immediate area clear to allow medical personnel to operate safely.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="10-4 copy message received acknowledged thank you">
+      <div class="cardtop"><h3>10-4 — Message Acknowledged</h3><span class="number">09 / 19</span></div>
+      <p class="macro">/flobby 10-4. Message received and acknowledged. Thank you.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="defensive equipment training approved scenario authorised supervision">
+      <div class="cardtop"><h3>Defensive-Equipment Training</h3><span class="number">10 / 19</span></div>
+      <p class="macro">/do Initiates an approved defensive-equipment training scenario under authorised supervision.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="supervisor on duty requesting leadership">
+      <div class="cardtop"><h3>Request On-Duty Supervisor</h3><span class="number">11 / 19</span></div>
+      <p class="macro">/flobby Requesting on duty supervisor</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="taser wsma training purposes">
+      <div class="cardtop"><h3>WSMA Taser Training</h3><span class="number">12 / 19</span></div>
+      <p class="macro">/do Uses taser for WSMA training purposes</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="clock in nurse enter name start shift duty">
+      <div class="cardtop"><h3>Clock In</h3><span class="number">13 / 19</span></div>
+      <p class="macro">/flobby Nurse (enter name) clock in</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="clock out nurse enter name end shift duty">
+      <div class="cardtop"><h3>Clock Out</h3><span class="number">14 / 19</span></div>
+      <p class="macro">/flobby Nurse (enter name) clock out</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="responding emergency code 3 lights sirens en route">
+      <div class="cardtop"><h3>Responding to Emergency</h3><span class="number">15 / 19</span></div>
+      <p class="macro">/flobby Medic Unit responding to emergency/code 3 (Lights and sirens)</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="on scene safe arrived scene secured">
+      <div class="cardtop"><h3>On Scene — Safe</h3><span class="number">16 / 19</span></div>
+      <p class="macro">/flobby Medic Unit on scene (Scene Safe)</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="on scene hostile unsafe retreating safe location threat">
+      <div class="cardtop"><h3>On Scene — Hostile</h3><span class="number">17 / 19</span></div>
+      <p class="macro">/flobby Medic Unit on scene (Scene HOSTILE, retreating to safe location )</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="farewell goodbye have a nice day stay safe">
+      <div class="cardtop"><h3>Farewell</h3><span class="number">18 / 19</span></div>
+      <p class="macro">/me Have a nice day and STAY SAFE!</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+    <article class="card" data-search="doors closed securely locked door lock security">
+      <div class="cardtop"><h3>Secure All Doors</h3><span class="number">19 / 19</span></div>
+      <p class="macro">/flobby Please ensure that all doors are fully closed and securely locked.</p>
+      <div class="actions"><button class="copy" type="button">Copy Macro</button></div>
+    </article>
+  </div>
+</main>
+<footer>
+  ALAMEDA MEDICAL ALLIANCE · ROLEPLAY REFERENCE · FOLLOW YOUR SERVER RULES
+  <br>
+  <span style="display:inline-block;margin-top:8px;color:#ff3548;letter-spacing:.4px">
+    Created by Scotty Hernandez and Averi McClanahan
+  </span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const searchBox = document.getElementById('search');
+const cards = [...document.querySelectorAll('.card')];
+const count = document.getElementById('count');
+const macroList = document.getElementById('macroList');
+
+function filterMacros() {
+  const q = searchBox.value.toLowerCase().trim();
+  let visible = 0;
+  cards.forEach(card => {
+    const searchableText = (card.dataset.search + ' ' + card.innerText).toLowerCase();
+    const show = searchableText.includes(q);
+    card.hidden = !show;
+    if (show) visible++;
+  });
+  count.textContent = q ? `${visible} of ${cards.length} macros` : `${cards.length} macros`;
+  let empty = document.getElementById('emptyMessage');
+  if (!visible && !empty) {
+    empty = document.createElement('div');
+    empty.id = 'emptyMessage';
+    empty.className = 'empty';
+    empty.textContent = 'No matching macros. Try another search.';
+    macroList.appendChild(empty);
+  } else if (visible && empty) {
+    empty.remove();
+  }
+}
+searchBox.addEventListener('input', filterMacros);
+
+document.querySelectorAll('.card .copy').forEach(button => {
+  button.addEventListener('click', async () => {
+    const text = button.closest('.card').querySelector('.macro').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Copied macro!');
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        const copied = document.execCommand('copy');
+        showToast(copied ? 'Copied macro!' : 'Copy blocked. Press and hold the command to copy it.');
+      } catch (err) {
+        showToast('Copy blocked. Press and hold the command to copy it.');
+      }
+      area.remove();
+    }
+  });
+});
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 2200);
+}
+</script>
+</body>
+</html>
